@@ -141,7 +141,7 @@ Error_Code find_by_pos(Node *head, int pos)
     int currentPos = 1;
 
      if (pos <= 0){
-        printf("Invalid position\n");
+
         return INVALID_POS;
     }
 
@@ -208,7 +208,7 @@ Error_Code find_by_email(Node *head, char *email)
 
 Error_Code find_by_phone(Node *head, char *phone)
 {
-    int count = 1;
+    int count = 0;
     while (head != NULL){
         if (strcmp(head->number, phone) == 0){
             print_node(head);
@@ -229,7 +229,7 @@ Error_Code show_node_all(Node *head)
     }
     int count = 1;
     while (head != NULL){
-        printf("\n%d\n", count);
+        printf("%d\n", count);
         print_node(head);
         printf("\n");
         count++;
@@ -244,7 +244,7 @@ void print_node(Node *node)
     printf("Name: %s\n", node->name);
     printf("Surname: %s\n", node->surname);
     printf("Email: %s\n", node->email);
-    printf("Phone: %s\n", node->number);
+    printf("Phone: %s\n\n", node->number);
 }
 
 
