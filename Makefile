@@ -5,6 +5,9 @@ TARGET = task3
 SRC = src/main.c\
 	src/interface.c\
 	src/signal_handler.c\
+	src/linked_list.c\
+	src/reader.c\
+	src/errors.c
 
 
 

@@ -7,8 +7,8 @@
 volatile sig_atomic_t stop = 0;
 
 void sigint_handler(int signal){
-    if (signal == SIGINT){
-        printf("STOP PROGRAM\n");
+    if (signal == SIGINT || signal == SIGTERM || signal == SIGQUIT){
+        printf("\nSTOP PROGRAM\n");
         stop = 1;
     }
 }
