@@ -47,6 +47,9 @@ void print_error(Error_Code error)
     case NO_DECIMAL:
         printf("Decimal number expected\n");
         break;
+    case NOT_FOUND:
+        printf("Node not found\n");
+        break;
 
     default:
         printf("Unknown error\n");

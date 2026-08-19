@@ -2,9 +2,10 @@
 #define INTERFACE_H
 
 #include <stddef.h>
+#include "errors.h"
 
 void print_menu();
-void get_input(const char *prompt, char *buffer, size_t size);
+Error_Code get_input(const char *prompt, char *buffer, size_t size);
 
 
 #endif

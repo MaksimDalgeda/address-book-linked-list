@@ -39,25 +39,30 @@ Error_Code load_addresses(Node **head)
 
         if(token == NULL)
             continue;
-        strcpy(data.name, token);
+        strncpy(data.name, token, sizeof(data.name)-1);
+        data.name[sizeof(data.name) - 1] = '\0';
+        token = strtok(NULL, ",");
+        if(token == NULL)
+            continue;
+        strncpy(data.surname, token, sizeof(data.surname)-1);
+        data.surname[sizeof(data.surname) - 1] = '\0';
+        token = strtok(NULL, ",");
+        if(token == NULL)
+            continue;
+        strncpy(data.email, token, sizeof(data.email)-1);
+        data.email[sizeof(data.email) - 1] = '\0';
 
         token = strtok(NULL, ",");
         if(token == NULL)
             continue;
-        strcpy(data.surname, token);
-
-        token = strtok(NULL, ",");
-        if(token == NULL)
-            continue;
-        strcpy(data.email, token);
-
-        token = strtok(NULL, ",");
-        if(token == NULL)
-            continue;
-        strcpy(data.number, token);
+        strncpy(data.number, token, sizeof(data.number)-1);
+        data.number[sizeof(data.number) - 1] = '\0';
 
         Node *newNode = create_node(data);
-
+            if(newNode == NULL){
+                fclose(file);
+                return MEMORY_ERROR;
+            }
         add_node_end_csv(head, newNode);
     }
 

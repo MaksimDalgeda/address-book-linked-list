@@ -7,7 +7,7 @@ SRC = src/main.c\
 	src/signal_handler.c\
 	src/linked_list.c\
 	src/reader.c\
-	src/errors.c
+	src/errors.c\
 
 
 

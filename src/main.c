@@ -39,12 +39,12 @@ int main()
 
     Node *head = NULL;
     load_addresses(&head);
-    Error_Code result;
+    Error_Code result = 0;
 
     print_menu();
     while(!stop)
     {
-        printf("\n\nEnter command here--->");
+        printf("\n\nEnter command here---> ");
        if (fgets(buffer, COMMAND_SIZE, stdin) == NULL) break;
 
         buffer[strcspn(buffer, "\n")] = '\0';
@@ -73,16 +73,16 @@ int main()
                     if (*end != '\0')
                         result = NO_DECIMAL;
                     else
-                        find_by_pos(head, number);
+                        result = find_by_pos(head, number);
             }
             else if(strcmp(command,"FIND_BY_NAME")==0)
-               find_by_name(head, argument);
+               result = find_by_name(head, argument);
             else if(strcmp(command,"FIND_BY_SURNAME")==0)
-               find_by_surname(head, argument);
+               result = find_by_surname(head, argument);
             else if(strcmp(command,"FIND_BY_EMAIL")==0)
-               find_by_email(head, argument);
+               result = find_by_email(head, argument);
             else if(strcmp(command,"FIND_BY_PHONE")==0)
-               find_by_phone(head, argument);
+               result = find_by_phone(head, argument);
 
             else result = UNKNOWN_COMMAND;
         }
@@ -113,6 +113,7 @@ int main()
         free(argument);
     if(command != NULL)
         free(command);
+    delete_node_all(&head);
 
     return 0;
 }

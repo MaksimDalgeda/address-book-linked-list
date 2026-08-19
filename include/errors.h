@@ -13,7 +13,8 @@ typedef enum
     UNKNOWN_COMMAND,
     TOO_MANY_ARGUMENTS,
     VALIDATION_ERROR,
-    NO_DECIMAL
+    NO_DECIMAL,
+    NOT_FOUND
 } Error_Code;
 
 void print_error(Error_Code error);

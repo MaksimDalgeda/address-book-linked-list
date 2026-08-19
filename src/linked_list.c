@@ -1,90 +1,107 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <ctype.h>
 
 #include "linked_list.h"
 #include "interface.h"
 
-Node* create_node(Data data)
+Node *create_node(Data data)
 {
     Node *newNode = NULL;
-    newNode = (Node*) malloc(sizeof(Node));
+    newNode = (Node *)malloc(sizeof(Node));
     if (newNode == NULL)
         return NULL;
-    
+
     strcpy(newNode->name, data.name);
     strcpy(newNode->surname, data.surname);
     strcpy(newNode->email, data.email);
     strcpy(newNode->number, data.number);
     newNode->next = NULL;
     return newNode;
-
 }
 
-Error_Code add_node_end(Node ** head)
+Error_Code add_node_end(Node **head)
 {
-    Data data = input_data();
+    Data data;
 
-    Node* newNode = create_node(data);
+    Error_Code error = input_data(&data);
+        if (error !=0)
+            return error;
 
-    if (*head == NULL) {
+    Node *newNode = create_node(data);
+
+    if (newNode == NULL){
+        return MEMORY_ERROR;
+    }
+
+    if (*head == NULL){
         *head = newNode;
-    } else {
-        Node* temp = *head;
+    }
+    else{
+        Node *temp = *head;
         while (temp->next != NULL)
             temp = temp->next;
-        
+
         temp->next = newNode;
     }
     return 0;
 }
 
-Error_Code add_node_pos(Node ** head, int pos)
+Error_Code add_node_pos(Node **head, int pos)
 {
-    if(pos < 0){
+    if (pos <= 0){
         printf("Invalid position\n");
         return INVALID_POS;
     }
-    
-    Data data = input_data();
+
+    Data data;
+    Error_Code error = input_data(&data);
+        if (error !=0)
+            return error;
     Node *newNode = create_node(data);
-    
-    if(newNode == NULL){
+
+    if (newNode == NULL){
         printf("Memory allocation failed\n");
         return MEMORY_ERROR;
     }
-    
-    if(pos == 1){
+
+    if (pos == 1){
         newNode->next = *head;
         *head = newNode;
         return 0;
     }
-    
+
     Node *temp = *head;
-    
-    for(int i = 1; temp != NULL && i < pos - 1; i++)
+
+    for (int i = 1; temp != NULL && i < pos - 1; i++)
         temp = temp->next;
-    
-    if(temp == NULL){
+
+    if (temp == NULL){
         free(newNode);
         return INVALID_POS;
     }
-    
+
     newNode->next = temp->next;
     temp->next = newNode;
 
     return 0;
 }
 
-Error_Code delete_node_pos(Node ** head, int pos)
+Error_Code delete_node_pos(Node **head, int pos)
 {
- if (*head == NULL) {
+    if (*head == NULL){
         printf("List is empty\n");
         return EMPTY;
     }
-    Node* temp = *head;
+    Node *temp = *head;
 
-    if (pos == 1) {
+     if (pos <= 0){
+        printf("Invalid position\n");
+        return INVALID_POS;
+    }
+
+    if (pos == 1){
         *head = temp->next;
         free(temp);
         return 0;
@@ -93,11 +110,11 @@ Error_Code delete_node_pos(Node ** head, int pos)
     for (int i = 1; temp != NULL && i < pos - 1; i++)
         temp = temp->next;
 
-    if (temp == NULL || temp->next == NULL) {
+    if (temp == NULL || temp->next == NULL){
         return INVALID_POS;
     }
 
-    Node* next = temp->next->next;
+    Node *next = temp->next->next;
     free(temp->next);
     temp->next = next;
 
@@ -107,95 +124,112 @@ Error_Code delete_node_pos(Node ** head, int pos)
 Error_Code delete_node_all(Node **head)
 {
     Node *temp = *head;
-    
-    while(temp != NULL){
+
+    while (temp != NULL){
         Node *next = temp->next;
         free(temp);
         temp = next;
     }
-    
+
     *head = NULL;
 
     return 0;
 }
 
-Node *find_by_pos(Node *head, int pos)
+Error_Code find_by_pos(Node *head, int pos)
 {
     int currentPos = 1;
 
-    while(head != NULL){
-        if(currentPos == pos-1)
+     if (pos <= 0){
+        printf("Invalid position\n");
+        return INVALID_POS;
+    }
+
+    while (head != NULL){
+        if (currentPos == pos){
             print_node(head);
+            return 0;
+        }
 
         head = head->next;
         currentPos++;
     }
 
-    return NULL;
+    return NOT_FOUND;
 }
 
-Node* find_by_name(Node *head, char *name)
-{
-    while(head != NULL)
-    {
-        if(strcmp(head->name, name) == 0)
+Error_Code find_by_name(Node *head, char *name)
+{   
+    int count = 0;
+
+    while (head != NULL){
+        if (strcmp(head->name, name) == 0){
             print_node(head);
+            count = 1;
+        }
 
         head = head->next;
     }
-
-    return NULL;
+    if (count == 1)
+        return 0;
+    return NOT_FOUND;
 }
 
-Node* find_by_surname(Node *head, char *surname)
+Error_Code find_by_surname(Node *head, char *surname)
 {
-    while(head != NULL)
-    {
-        if(strcmp(head->surname, surname) == 0)
+    int count = 0;
+    while (head != NULL){
+        if (strcmp(head->surname, surname) == 0){
             print_node(head);
+            count = 1;
+        }
 
         head = head->next;
     }
-
-    return NULL;
+    if (count == 1)
+        return 0;
+    return NOT_FOUND;
 }
 
-Node* find_by_email(Node *head, char *email)
+Error_Code find_by_email(Node *head, char *email)
 {
-    while(head != NULL)
-    {
-        if(strcmp(head->email, email) == 0)
+    int count = 0;
+    while (head != NULL){
+        if (strcmp(head->email, email) == 0){
             print_node(head);
-
+            count = 1;
+        }
         head = head->next;
     }
-
-    return NULL;
+    if (count == 1)
+        return 0;
+    return NOT_FOUND;
 }
 
-Node* find_by_phone(Node *head, char *phone)
+Error_Code find_by_phone(Node *head, char *phone)
 {
-    while(head != NULL)
-    {
-        if(strcmp(head->number, phone) == 0)
+    int count = 1;
+    while (head != NULL){
+        if (strcmp(head->number, phone) == 0){
             print_node(head);
-
+            count = 1;
+        }
         head = head->next;
     }
-
-    return NULL;
+    if (count == 1)
+        return 0;
+    return NOT_FOUND;
 }
 
 Error_Code show_node_all(Node *head)
 {
-    if(head == NULL)
-    {
+    if (head == NULL){
         printf("List is empty\n");
         return EMPTY;
     }
     int count = 1;
-    while(head != NULL)
-    {   printf("\n%d\n",count);
+    while (head != NULL){
+        printf("\n%d\n", count);
         print_node(head);
         printf("\n");
         count++;
@@ -213,34 +247,21 @@ void print_node(Node *node)
     printf("Phone: %s\n", node->number);
 }
 
-Data input_data()
-{
-    Data data;
-    get_input("Enter name: ", data.name, sizeof(data.name));
-
-    get_input("Enter surname: ",data.surname, sizeof(data.surname));
-
-    get_input("Enter email: ",data.email, sizeof(data.email));
-
-    get_input("Enter phone number: ", data.number, sizeof(data.number));
-
-    return data;
-}
 
 
 Error_Code add_node_end_csv(Node **head, Node *newNode)
 {
-    if(newNode == NULL)
+    if (newNode == NULL)
         return 0;
 
-    if(*head == NULL){
+    if (*head == NULL){
         *head = newNode;
         return 0;
     }
 
     Node *temp = *head;
 
-    while(temp->next != NULL)
+    while (temp->next != NULL)
         temp = temp->next;
 
     temp->next = newNode;
@@ -248,4 +269,20 @@ Error_Code add_node_end_csv(Node **head, Node *newNode)
     return 0;
 }
 
-
+Error_Code input_data(Data *data)
+{
+    Error_Code error = 0;
+    error = get_input("Enter name: ", data->name, sizeof(data->name));
+        if(error !=0)
+            return error;
+    error = get_input("Enter surname: ", data->surname, sizeof(data->surname));
+            if(error !=0)
+                return error;
+    error = get_input("Enter email: ", data->email, sizeof(data->email));
+            if(error !=0)
+                return error;
+    error = get_input("Enter phone number: ", data->number, sizeof(data->number));
+            if(error !=0)
+                return error;
+    return 0;
+}
