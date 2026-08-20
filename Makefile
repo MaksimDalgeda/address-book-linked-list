@@ -1,21 +1,23 @@
-CC = gcc
-CFLAGS = -Wall -Wextra -g -Iinclude -std=c11 -D_POSIX_C_SOURCE=200809L
+.PHONY: all clean run
 
-TARGET = address_book_project
-SRC = src/main.c\
-	src/interface.c\
-	src/signal_handler.c\
-	src/linked_list.c\
-	src/reader.c\
-	src/errors.c\
+CC := gcc
+CFLAGS := -Wall -Wextra -g -Iinclude -std=c11 -D_POSIX_C_SOURCE=200809L
 
+TARGET := build/address_book_project
+SRC := $(wildcard src/*.c)
 
+OBJ := $(patsubst src/%.c,build/%.o,$(SRC))
 
-all:
-	$(CC) $(CFLAGS) $(SRC) -o $(TARGET)
+build/%.o: src/%.c
+	@$(CC) $(CFLAGS) -c $< -o $@
+
+all: $(TARGET)
+
+$(TARGET): $(OBJ)
+	@$(CC) $(CFLAGS) $(OBJ) -o $(TARGET)
 
 run: all
-	./$(TARGET)
+	@./$(TARGET)
 
 clean:
-	rm -f $(TARGET)
+	@rm -f $(TARGET) $(OBJ)

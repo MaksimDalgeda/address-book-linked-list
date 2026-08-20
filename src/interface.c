@@ -35,9 +35,7 @@ Error_Code get_input(const char *prompt, char *buffer, size_t size)
     if (strchr(buffer, '\n') == NULL) {
         int c;
         while ((c = getchar()) != '\n' && c != EOF);
-        
         buffer[size - 1] = '\0';
-
         return 0;
     }
 
@@ -46,7 +44,6 @@ Error_Code get_input(const char *prompt, char *buffer, size_t size)
     return 0;
 }
 
-
 Error_Code input_data(Data *data)
 {
     Error_Code error = 0;
@@ -54,14 +51,15 @@ Error_Code input_data(Data *data)
         if(error !=0)
             return error;
     error = get_input("Enter surname: ", data->surname, sizeof(data->surname));
-            if(error !=0)
-                return error;
+        if(error !=0)
+            return error;
     error = get_input("Enter email: ", data->email, sizeof(data->email));
-            if(error !=0)
-                return error;
+        if(error !=0)
+            return error;
     error = get_input("Enter phone number: ", data->number, sizeof(data->number));
-            if(error !=0)
-                return error;
+        if(error !=0)
+            return error;
+            
     return 0;
 }
 
