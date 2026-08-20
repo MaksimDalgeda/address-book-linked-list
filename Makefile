@@ -1,15 +1,14 @@
 .PHONY: all clean run
 
-CC := gcc
-CFLAGS := -Wall -Wextra -g -Iinclude -std=c11 -D_POSIX_C_SOURCE=200809L
-
+CFLAGS := -Wall -Wextra -g -std=c11
+CPPFLAGS := -Iinclude -D_POSIX_C_SOURCE=200809L
 TARGET := build/address_book_project
 SRC := $(wildcard src/*.c)
 
 OBJ := $(patsubst src/%.c,build/%.o,$(SRC))
 
 build/%.o: src/%.c
-	@$(CC) $(CFLAGS) -c $< -o $@
+	@$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
 all: $(TARGET)
 
