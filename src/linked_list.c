@@ -21,14 +21,8 @@ Node *create_node(Data data)
     return newNode;
 }
 
-Error_Code add_node_end(Node **head)
+Error_Code add_node_end(Node **head, Data data)
 {
-    Data data;
-
-    Error_Code error = input_data(&data);
-        if (error !=0)
-            return error;
-
     Node *newNode = create_node(data);
 
     if (newNode == NULL){
@@ -89,7 +83,6 @@ Error_Code add_node_pos(Node **head, int pos)
 Error_Code delete_node_pos(Node **head, int pos)
 {
     if (*head == NULL){
-        printf("List is empty\n");
         return EMPTY;
     }
     Node *temp = *head;
@@ -136,11 +129,8 @@ Error_Code delete_node_all(Node **head)
 Error_Code find_by_pos(Node *head, int pos)
 {
     int currentPos = 1;
-
-     if (pos <= 0){
-
+     if (pos <= 0)
         return INVALID_POS;
-    }
 
     while (head != NULL){
         if (currentPos == pos){
@@ -221,7 +211,6 @@ Error_Code find_by_phone(Node *head, char *phone)
 Error_Code show_node_all(Node *head)
 {
     if (head == NULL){
-        printf("List is empty\n");
         return EMPTY;
     }
     int count = 1;
@@ -236,20 +225,10 @@ Error_Code show_node_all(Node *head)
     return 0;
 }
 
-void print_node(Node *node)
-{
-    printf("Name: %s\n", node->name);
-    printf("Surname: %s\n", node->surname);
-    printf("Email: %s\n", node->email);
-    printf("Phone: %s\n\n", node->number);
-}
-
-
-
 Error_Code add_node_end_csv(Node **head, Node *newNode)
 {
     if (newNode == NULL)
-        return 0;
+        return MEMORY_ERROR;
 
     if (*head == NULL){
         *head = newNode;

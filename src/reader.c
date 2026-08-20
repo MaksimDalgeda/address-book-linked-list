@@ -56,12 +56,7 @@ Error_Code load_addresses(Node **head)
         strncpy(data.number, token, sizeof(data.number)-1);
         data.number[sizeof(data.number) - 1] = '\0';
 
-        Node *newNode = create_node(data);
-            if(newNode == NULL){
-                fclose(file);
-                return MEMORY_ERROR;
-            }
-        add_node_end_csv(head, newNode);
+        add_node_end(head, data);
     }
 
     fclose(file);

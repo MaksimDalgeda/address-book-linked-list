@@ -19,8 +19,8 @@ int main()
     char argument[COMMAND_SIZE];
     char command[COMMAND_SIZE];
 
-    int arg_count;
     char *end;
+    Data data;
 
     Node *head = NULL;
     load_addresses(&head);
@@ -35,7 +35,7 @@ int main()
         buffer[strcspn(buffer, "\n")] = '\0';
 
         char extra[COMMAND_SIZE];
-        arg_count = sscanf(buffer, "%s %s %s", command, argument, extra);
+        int arg_count = sscanf(buffer, "%s %s %s", command, argument, extra);
 
         if(arg_count == 2){
             
@@ -62,10 +62,13 @@ int main()
             }
             else if(strcmp(command,"FIND_BY_NAME")==0)
                result = find_by_name(head, argument);
+
             else if(strcmp(command,"FIND_BY_SURNAME")==0)
                result = find_by_surname(head, argument);
+
             else if(strcmp(command,"FIND_BY_EMAIL")==0)
                result = find_by_email(head, argument);
+
             else if(strcmp(command,"FIND_BY_PHONE")==0)
                result = find_by_phone(head, argument);
 
@@ -74,10 +77,14 @@ int main()
         else if(arg_count == 1){
             if (strcmp(command, "SHOW_ALL") == 0) 
                     result = show_node_all(head);
-            else if(strcmp(command, "ADD_TO_END") == 0)
-                    result = add_node_end(&head);
+
+            else if(strcmp(command, "ADD_TO_END") == 0){
+                    input_data(&data);
+                    result = add_node_end(&head, data);
+                }
             else if(strcmp(command, "DELETE_ALL") == 0)
                     result = delete_node_all(&head);
+                    
             else if (strcmp(command, "QUIT") == 0)
                 break;
             else 

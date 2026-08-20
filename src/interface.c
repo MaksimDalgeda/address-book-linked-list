@@ -63,3 +63,11 @@ Error_Code input_data(Data *data)
                 return error;
     return 0;
 }
+
+void print_node(Node *node)
+{
+    printf("Name: %s\n", node->name);
+    printf("Surname: %s\n", node->surname);
+    printf("Email: %s\n", node->email);
+    printf("Phone: %s\n\n", node->number);
+}
