@@ -51,7 +51,6 @@ Error_Code add_node_end(Node **head)
 Error_Code add_node_pos(Node **head, int pos)
 {
     if (pos <= 0){
-        printf("Invalid position\n");
         return INVALID_POS;
     }
 
@@ -62,7 +61,6 @@ Error_Code add_node_pos(Node **head, int pos)
     Node *newNode = create_node(data);
 
     if (newNode == NULL){
-        printf("Memory allocation failed\n");
         return MEMORY_ERROR;
     }
 
@@ -97,7 +95,6 @@ Error_Code delete_node_pos(Node **head, int pos)
     Node *temp = *head;
 
      if (pos <= 0){
-        printf("Invalid position\n");
         return INVALID_POS;
     }
 

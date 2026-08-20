@@ -15,35 +15,16 @@ int main()
 {
     set_signal_action();
 
-    char *buffer = malloc(COMMAND_SIZE * sizeof(char));
-    if(buffer == NULL){
-        print_error(MEMORY_ERROR);
-        return 1;
-    }
-    char *argument = malloc(COMMAND_SIZE * sizeof(char));
-    if(argument == NULL){
-        print_error(MEMORY_ERROR);
-        free(buffer);
-        return 1;
-    }
-    char *command = malloc(COMMAND_SIZE * sizeof(char));
-    if(command == NULL){
-        print_error(MEMORY_ERROR);
-        free(buffer);
-        free(argument);
-        return 1;
-    }
-    
+    char buffer[COMMAND_SIZE];
+    char argument[COMMAND_SIZE];
+    char command[COMMAND_SIZE];
+
+    int arg_count;
     char *end;
 
     Node *head = NULL;
+    load_addresses(&head);
     Error_Code result = 0;
-
-    result = load_addresses(&head);
-    if(result != 0){
-        print_error(result);
-        result = 0;
-    }
 
     print_menu();
     while(!stop)
@@ -54,7 +35,7 @@ int main()
         buffer[strcspn(buffer, "\n")] = '\0';
 
         char extra[COMMAND_SIZE];
-        int arg_count = sscanf(buffer, "%255s %255s %255s", command, argument, extra); 
+        arg_count = sscanf(buffer, "%s %s %s", command, argument, extra);
 
         if(arg_count == 2){
             
@@ -81,13 +62,10 @@ int main()
             }
             else if(strcmp(command,"FIND_BY_NAME")==0)
                result = find_by_name(head, argument);
-
             else if(strcmp(command,"FIND_BY_SURNAME")==0)
                result = find_by_surname(head, argument);
-
             else if(strcmp(command,"FIND_BY_EMAIL")==0)
                result = find_by_email(head, argument);
-
             else if(strcmp(command,"FIND_BY_PHONE")==0)
                result = find_by_phone(head, argument);
 
@@ -96,13 +74,10 @@ int main()
         else if(arg_count == 1){
             if (strcmp(command, "SHOW_ALL") == 0) 
                     result = show_node_all(head);
-
             else if(strcmp(command, "ADD_TO_END") == 0)
                     result = add_node_end(&head);
-
             else if(strcmp(command, "DELETE_ALL") == 0)
                     result = delete_node_all(&head);
-
             else if (strcmp(command, "QUIT") == 0)
                 break;
             else 
@@ -116,11 +91,6 @@ int main()
         print_error(result);
     }
 
-    printf("CLEANUP\n");
-    
-        free(buffer);
-        free(argument);
-        free(command);
     delete_node_all(&head);
 
     return 0;
