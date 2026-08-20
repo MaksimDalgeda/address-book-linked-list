@@ -3,6 +3,7 @@
 
 #include "interface.h"
 #include "errors.h"
+#include "linked_list.h"
 
 void print_menu()
 {
@@ -41,5 +42,24 @@ Error_Code get_input(const char *prompt, char *buffer, size_t size)
 
     buffer[strcspn(buffer, "\n")] = '\0';
 
+    return 0;
+}
+
+
+Error_Code input_data(Data *data)
+{
+    Error_Code error = 0;
+    error = get_input("Enter name: ", data->name, sizeof(data->name));
+        if(error !=0)
+            return error;
+    error = get_input("Enter surname: ", data->surname, sizeof(data->surname));
+            if(error !=0)
+                return error;
+    error = get_input("Enter email: ", data->email, sizeof(data->email));
+            if(error !=0)
+                return error;
+    error = get_input("Enter phone number: ", data->number, sizeof(data->number));
+            if(error !=0)
+                return error;
     return 0;
 }

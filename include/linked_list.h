@@ -31,10 +31,6 @@ Error_Code find_by_email(Node* head, char *email);
 Error_Code find_by_phone(Node* head, char *phone);
 Error_Code show_node_all(Node *head);//traverselist
 void print_node(Node *node);
-Error_Code input_data(Data *data);
-int valid_name(const char *str);
-int valid_email(const char *email);
-int valid_phone(const char *phone);
 Error_Code add_node_end_csv(Node **head, Node *newNode); //to csv
 
 

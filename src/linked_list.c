@@ -268,21 +268,3 @@ Error_Code add_node_end_csv(Node **head, Node *newNode)
 
     return 0;
 }
-
-Error_Code input_data(Data *data)
-{
-    Error_Code error = 0;
-    error = get_input("Enter name: ", data->name, sizeof(data->name));
-        if(error !=0)
-            return error;
-    error = get_input("Enter surname: ", data->surname, sizeof(data->surname));
-            if(error !=0)
-                return error;
-    error = get_input("Enter email: ", data->email, sizeof(data->email));
-            if(error !=0)
-                return error;
-    error = get_input("Enter phone number: ", data->number, sizeof(data->number));
-            if(error !=0)
-                return error;
-    return 0;
-}

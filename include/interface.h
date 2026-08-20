@@ -3,9 +3,10 @@
 
 #include <stddef.h>
 #include "errors.h"
+#include "linked_list.h"
 
 void print_menu();
 Error_Code get_input(const char *prompt, char *buffer, size_t size);
-
+Error_Code input_data(Data *data);
 
 #endif
