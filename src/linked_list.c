@@ -224,23 +224,3 @@ Error_Code show_node_all(Node *head)
     }
     return 0;
 }
-
-Error_Code add_node_end_csv(Node **head, Node *newNode)
-{
-    if (newNode == NULL)
-        return MEMORY_ERROR;
-
-    if (*head == NULL){
-        *head = newNode;
-        return 0;
-    }
-
-    Node *temp = *head;
-
-    while (temp->next != NULL)
-        temp = temp->next;
-
-    temp->next = newNode;
-
-    return 0;
-}
