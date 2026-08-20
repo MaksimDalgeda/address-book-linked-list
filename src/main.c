@@ -38,8 +38,13 @@ int main()
     char *end;
 
     Node *head = NULL;
-    load_addresses(&head);
     Error_Code result = 0;
+
+    result = load_addresses(&head);
+    if(result != 0){
+        print_error(result);
+        result = 0;
+    }
 
     print_menu();
     while(!stop)

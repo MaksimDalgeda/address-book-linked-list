@@ -12,7 +12,6 @@ Error_Code load_addresses(Node **head)
     char *home = getenv("HOME");
 
     if(home == NULL){
-        printf("Cannot determine HOME directory\n");
         return HOME_NOT_FOUND;
     }
 
@@ -23,7 +22,6 @@ Error_Code load_addresses(Node **head)
     FILE *file = fopen(path, "r");
 
     if(file == NULL){
-        printf("addresses.csv not found. Starting with empty list.\n");
         return FILE_NOT_FOUND;
     }
 
