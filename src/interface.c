@@ -35,9 +35,10 @@ Error_Code get_input(const char *prompt, char *buffer, size_t size)
     if (strchr(buffer, '\n') == NULL) {
         int c;
         while ((c = getchar()) != '\n' && c != EOF);
+        
+        buffer[size - 1] = '\0';
 
-        printf("Input too long\n");
-        return INVALID_INPUT;
+        return 0;
     }
 
     buffer[strcspn(buffer, "\n")] = '\0';
