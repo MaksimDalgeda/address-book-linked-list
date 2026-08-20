@@ -1,3 +1,4 @@
+#define _POSIX_C_SOURCE 200809L //helps VS Code recognize POSIX APIS, optional, Makefile defines it
 #include <signal.h>
 #include <stdio.h>
 
@@ -21,4 +22,6 @@ void set_signal_action(void){
     sa.sa_flags = 0;
 
     sigaction(SIGINT, &sa, NULL);
+    sigaction(SIGTERM, &sa, NULL);
+    sigaction(SIGQUIT, &sa, NULL);
 }
